@@ -54,7 +54,7 @@ benefit is:
 
 $$
 A_{x:\overline{n}|}^{1}
-=
+\{=\}
 \sum_{k=0}^{n-1}
 v^{k+1}{}_kp_xq_{x+k}
 $$
@@ -63,7 +63,7 @@ The corresponding temporary life annuity-due factor is:
 
 $$
 \ddot{a}_{x:\overline{n}|}
-=
+\{=\}
 \sum_{k=0}^{n-1}
 v^k{}_kp_x
 $$
@@ -115,11 +115,9 @@ The prospective net premium reserve is defined as the
 difference between the actuarial present value of future
 insurance benefits and future net premiums.
 
-$$
-V_k =
-S A_{x+k:\overline{n-k}|}^{1}
--
-P\ddot{a}_{x+k:\overline{n-k}|}
+$$ 
+V_k = S A_{x+k:\overline{n-k}|}^{1} 
+\{-\} P\ddot{a}_{x+k:\overline{n-k}|}
 $$
 
 The reserve is evaluated immediately before the premium
@@ -235,7 +233,7 @@ data/raw/DAV_2008_T.pdf
 
 ### Run the Data Processing Pipeline
 
-```text
+```bash
 python main.py
 ```
 
