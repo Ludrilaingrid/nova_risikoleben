@@ -198,6 +198,9 @@ risikolebenversicherung/
 │   ├── 01_policen_risikoleben.sql
 │   └── 02_sterbetafel.sql
 │
+|── excel/
+|   └── Nova_datenmodell.xlsx
+|
 ├── src/
 │   ├── __init__.py
 │   ├── data_extraction.py
@@ -232,7 +235,7 @@ data/raw/DAV_2008_T.pdf
 
 ### Run the Data Processing Pipeline
 
-```bash
+```text
 python main.py
 ```
 
