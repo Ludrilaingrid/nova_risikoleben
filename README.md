@@ -1,4 +1,5 @@
 # Actuarial Term Life Insurance Valuation
+Fictional company Nova Versicherung AG with all policy data fictional
 
 ## 1. Project Overview
 
@@ -47,14 +48,14 @@ $$
 
 where $q_x$ denotes the annual mortality probability at age x.
 
-### 4.3 Actuarial Present Value Factors
+### 3.3 Actuarial Present Value Factors
 
 The actuarial present value factor of a term life insurance
 benefit is:
 
 $$
 A_{x:\overline{n}|}^{1}
-\{=\}
+\=
 \sum_{k=0}^{n-1}
 v^{k+1}{}_kp_xq_{x+k}
 $$
@@ -63,7 +64,7 @@ The corresponding temporary life annuity-due factor is:
 
 $$
 \ddot{a}_{x:\overline{n}|}
-\{=\}
+\=
 \sum_{k=0}^{n-1}
 v^k{}_kp_x
 $$
@@ -74,7 +75,7 @@ $$
 v = \frac{1}{1+i}
 $$
 
-### 4.4 Premium Calculation
+### 3.4 Premium Calculation
 
 The net single premium is calculated as:
 
