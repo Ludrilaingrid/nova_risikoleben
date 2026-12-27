@@ -54,8 +54,7 @@ The actuarial present value factor of a term life insurance
 benefit is:
 
 $$
-A_{x:\overline{n}|}^{1}
-\=
+A_{x:\overline{n}|}^{1} =
 \sum_{k=0}^{n-1}
 v^{k+1}{}_kp_xq_{x+k}
 $$
@@ -63,8 +62,7 @@ $$
 The corresponding temporary life annuity-due factor is:
 
 $$
-\ddot{a}_{x:\overline{n}|}
-\=
+\ddot{a}_{x:\overline{n}|} =
 \sum_{k=0}^{n-1}
 v^k{}_kp_x
 $$
@@ -117,8 +115,7 @@ difference between the actuarial present value of future
 insurance benefits and future net premiums.
 
 $$ 
-V_k = S A_{x+k:\overline{n-k}|}^{1} 
-\{-\} P\ddot{a}_{x+k:\overline{n-k}|}
+V_k = S A_{x+k:\overline{n-k}|}^{1} - P\ddot{a}_{x+k:\overline{n-k}|}
 $$
 
 The reserve is evaluated immediately before the premium
@@ -187,7 +184,7 @@ database-driven portfolio valuation.
 ## 7. Project Structure
 
 ```text
-risikolebenversicherung/
+nova_risikoleben/
 │
 ├── data/
 │   ├── raw/
@@ -205,6 +202,7 @@ risikolebenversicherung/
 │   ├── data_extraction.py
 │   ├── data_export.py
 │   ├── data_loader.py
+│   ├── data_validation.py
 │   └── inspect_pdf.py
 |
 ├── main.py
@@ -260,7 +258,7 @@ To demonstrate the functionality of the actuarial valuation engine, an illustrat
 | Gender | Male |
 | Insurance term | 10 years |
 | Sum insured | €100,000 |
-| Annual technical interest rate | 3% |
+| Annual technical interest rate | 1% |
 | Acquisition cost rate (α) | 2.5% |
 | Premium-related administration cost rate (β) | 3% |
 | Sum-insured-related administration cost rate (γ) | 0.3‰ |
@@ -271,8 +269,8 @@ The actuarial valuation engine calculates the following premiums:
 
 | Actuarial quantity | Symbol | Amount |
 |---|---|---:|
-| Net single premium | NEB | €2,158.07 |
-| Annual net premium | P | €227.43 |
+| Net single premium | NSP | €2,158.07 |
+| Annual net premium | G | €227.43 |
 | Annual gross premium | B | €272.80 |
 
 The gross premium exceeds the net premium because it additionally accounts for acquisition and administration expenses.
