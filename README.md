@@ -1,5 +1,5 @@
 # Actuarial Term Life Insurance Valuation
-Fictional company Nova Versicherung AG with all policy data fictional
+Nova Versicherung AG is a fictional company; all policy data are fictional
 
 ## 1. Project Overview
 
@@ -206,9 +206,10 @@ risikolebenversicherung/
 │   ├── data_export.py
 │   ├── data_loader.py
 │   └── inspect_pdf.py
-│
+|
 ├── main.py
 ├── risikoleben.py
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -245,4 +246,57 @@ data for subsequent actuarial calculations.
 
 The module `risikoleben.py` contains the core actuarial
 functions for premium and reserve calculations.
+
+
+## Results
+
+### Example Policy
+
+To demonstrate the functionality of the actuarial valuation engine, an illustrative term life insurance policy is considered using the DAV 2008 T mortality table.
+
+| Policy parameter | Value |
+|---|---:|
+| Entry age | 40 years |
+| Gender | Male |
+| Insurance term | 10 years |
+| Sum insured | €100,000 |
+| Annual technical interest rate | 3% |
+| Acquisition cost rate (α) | 2.5% |
+| Premium-related administration cost rate (β) | 3% |
+| Sum-insured-related administration cost rate (γ) | 0.3‰ |
+
+### Premium Calculation
+
+The actuarial valuation engine calculates the following premiums:
+
+| Actuarial quantity | Symbol | Amount |
+|---|---|---:|
+| Net single premium | NEB | €2,158.07 |
+| Annual net premium | P | €227.43 |
+| Annual gross premium | B | €272.80 |
+
+The gross premium exceeds the net premium because it additionally accounts for acquisition and administration expenses.
+
+### Prospective Net Premium Reserve
+
+The prospective net premium reserve is calculated at each policy anniversary, immediately before the premium payment and conditional on survival.
+
+| Policy duration | Attained age | Net premium reserve |
+|---:|---:|---:|
+| 0 | 40 | €0.00 |
+| 1 | 41 | €99.73 |
+| 2 | 42 | €186.00 |
+| 3 | 43 | €255.68 |
+| 4 | 44 | €305.20 |
+| 5 | 45 | €330.45 |
+| 6 | 46 | €327.83 |
+| 7 | 47 | €294.70 |
+| 8 | 48 | €229.74 |
+| 9 | 49 | €131.98 |
+| 10 | 50 | €0.00 |
+
+The reserve initially increases, reflecting the accumulation of funds required to cover future insurance obligations. As the policy approaches maturity, the remaining insurance term decreases and the reserve gradually declines to zero.
+
+The zero reserve at inception is consistent with the actuarial equivalence principle, while the zero reserve at maturity reflects the absence of remaining contractual cash flows.
+
 
